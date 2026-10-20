@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Student Screen Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+body.dark{
+  --bg:#0d1b2a;--bg2:#1a2d42;--card:#162336;--card2:#1e3048;
+  --text:#ffffff;--text2:rgba(255,255,255,0.6);--text3:rgba(255,255,255,0.3);
+  --border:rgba(255,255,255,0.08);--gold:#e8a020;--green:#27ae60;--navy:#0d1b2a;
+}
+body.light{
+  --bg:#f5f0e8;--bg2:#ffffff;--card:#ffffff;--card2:#f9f6f0;
+  --text:#0d1b2a;--text2:#6b7280;--text3:#b0aaa0;
+  --border:#e2ddd0;--gold:#e8a020;--green:#27ae60;--navy:#0d1b2a;
+}
+
+/* ── SCREENS ── */
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);z-index:1;}
+.screen.offscreen-right{transform:translateX(100%);}
+.screen.offscreen-left{transform:translateX(-30%);}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--navy);padding:14px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 12px rgba(0,0,0,0.2);}
+.logo{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;flex:1;}
+.logo span{color:var(--gold);}
+.xp-wrap{flex:2;max-width:200px;}
+.xp-label{font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:3px;display:flex;justify-content:space-between;}
+.xp-track{background:rgba(255,255,255,0.1);border-radius:99px;height:7px;}
+.xp-fill{background:linear-gradient(90deg,#e8a020,#f5c842);border-radius:99px;height:7px;transition:width 0.6s ease;}
+.streak{display:flex;align-items:center;gap:4px;background:rgba(232,160,32,0.15);border-radius:99px;padding:5px 10px;font-size:0.8rem;font-weight:600;color:var(--gold);}
+.theme-btn{background:rgba(255,255,255,0.08);border:none;border-radius:99px;padding:6px 12px;color:rgba(255,255,255,0.6);cursor:pointer;font-size:0.8rem;font-family:'DM Sans',sans-serif;}
+
+/* ── HOME CONTENT ── */
+.content{flex:1;padding:20px;max-width:480px;margin:0 auto;width:100%;overflow-y:auto;}
+.greeting{color:var(--text);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:4px;margin-top:8px;}
+.subtext{color:var(--text2);font-size:0.83rem;margin-bottom:20px;}
+
+.next-card{background:linear-gradient(135deg,#e8a020,#f5c842);border-radius:18px;padding:20px;margin-bottom:24px;position:relative;overflow:hidden;}
+.next-card::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:rgba(255,255,255,0.12);border-radius:50%;}
+.next-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(13,27,42,0.55);margin-bottom:6px;}
+.next-title{font-size:0.95rem;font-weight:600;color:#0d1b2a;margin-bottom:14px;line-height:1.4;max-width:80%;}
+.next-btn{background:#0d1b2a;color:#e8a020;border:none;border-radius:12px;padding:11px 20px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 4px 0 rgba(0,0,0,0.3);transition:transform 0.1s,box-shadow 0.1s;display:inline-flex;align-items:center;gap:6px;}
+.next-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,0.3);}
+
+.sec-label{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;}
+.path{display:flex;flex-direction:column;}
+.connector{width:2px;height:14px;background:var(--border);margin-left:37px;}
+
+.module{border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;border:2px solid transparent;transition:transform 0.15s,box-shadow 0.15s;}
+.module:active{transform:scale(0.98);}
+.module.done{background:var(--card);border-color:var(--green);}
+.module.active{background:var(--card);border-color:var(--gold);box-shadow:0 6px 24px rgba(232,160,32,0.2);}
+.module.locked{background:var(--card2);border-color:var(--border);opacity:0.6;cursor:not-allowed;}
+
+.mod-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.module.done .mod-icon{background:rgba(39,174,96,0.15);}
+.module.active .mod-icon{background:rgba(232,160,32,0.12);}
+.module.locked .mod-icon{background:rgba(255,255,255,0.04);filter:grayscale(1);}
+
+.mod-info{flex:1;min-width:0;}
+.mod-num{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:2px;}
+.mod-title{font-size:0.88rem;font-weight:600;color:var(--text);margin-bottom:6px;}
+.module.locked .mod-title{color:var(--text3);}
+.mod-sub{font-size:0.74rem;color:var(--text2);}
+.prog-track{background:var(--border);border-radius:99px;height:5px;margin-top:8px;}
+.prog-fill{border-radius:99px;height:5px;transition:width 0.5s;}
+.fill-green{background:var(--green);}
+.fill-gold{background:var(--gold);}
+.mod-badge{font-size:0.68rem;font-weight:700;padding:4px 10px;border-radius:99px;flex-shrink:0;}
+.badge-done{background:rgba(39,174,96,0.15);color:var(--green);}
+.badge-active{background:rgba(232,160,32,0.12);color:var(--gold);}
+.badge-locked{font-size:1rem;color:var(--text3);}
+
+/* ── MODULE PAGE ── */
+.mod-header{background:var(--navy);padding:20px;padding-top:14px;}
+.back-btn{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.5);background:none;border:none;font-family:'DM Sans',sans-serif;font-size:0.85rem;cursor:pointer;padding:0;margin-bottom:16px;}
+.back-btn:hover{color:#fff;}
+.mod-header-icon{font-size:2.5rem;margin-bottom:10px;}
+.mod-header-num{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.mod-header-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:6px;}
+.mod-header-sub{font-size:0.82rem;color:rgba(255,255,255,0.45);}
+.mod-prog-wrap{margin-top:14px;}
+.mod-prog-label{font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:6px;display:flex;justify-content:space-between;}
+.mod-prog-track{background:rgba(255,255,255,0.1);border-radius:99px;height:8px;}
+.mod-prog-fill{background:linear-gradient(90deg,#e8a020,#f5c842);border-radius:99px;height:8px;transition:width 0.5s;}
+
+.tasks-content{flex:1;padding:20px;max-width:480px;margin:0 auto;width:100%;overflow-y:auto;}
+
+/* ── TASK CARD ── */
+.task-card{background:var(--card);border-radius:18px;padding:22px;border:2px solid var(--border);margin-bottom:16px;transition:border-color 0.3s;}
+.task-card.done{border-color:var(--green);background:var(--card);}
+.task-number{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.task-text{font-size:1rem;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:6px;}
+.task-hint{font-size:0.8rem;color:var(--text2);line-height:1.5;margin-bottom:18px;}
+.task-done-label{font-size:0.82rem;color:var(--green);font-weight:600;margin-bottom:10px;display:none;}
+.task-card.done .task-done-label{display:block;}
+
+/* ── 3D COMPLETE BUTTON ── */
+.complete-btn{
+  width:100%;padding:15px;
+  background:#e8a020;color:#0d1b2a;
+  border:none;border-radius:14px;
+  font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;
+  cursor:pointer;
+  box-shadow:0 6px 0 #a06010;
+  transition:transform 0.1s,box-shadow 0.1s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.complete-btn:active{transform:translateY(5px);box-shadow:0 1px 0 #a06010;}
+.complete-btn.done-btn{background:var(--green);box-shadow:0 6px 0 #1a7a40;color:#fff;}
+.complete-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:0 6px 0 #a06010;}
+
+/* ── NOTE INPUT ── */
+.note-wrap{margin-top:14px;}
+.note-label{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.note-input{width:100%;padding:11px 14px;background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text);outline:none;transition:border 0.2s;resize:none;}
+.note-input:focus{border-color:var(--gold);}
+.save-note-btn{margin-top:8px;padding:8px 18px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;}
+
+/* ── XP TOAST ── */
+.xp-toast{
+  position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);
+  background:#e8a020;color:#0d1b2a;
+  padding:10px 24px;border-radius:99px;
+  font-weight:700;font-size:0.95rem;
+  opacity:0;transition:opacity 0.3s,transform 0.3s;
+  pointer-events:none;z-index:999;
+}
+.xp-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── MENTOR FEEDBACK ── */
+.mentor-fb{background:rgba(232,160,32,0.08);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin-top:12px;font-size:0.82rem;color:var(--text2);display:none;}
+.mentor-fb strong{color:var(--gold);}
+.mentor-fb.show{display:block;}
+</style>
+</head>
+<body class="dark">
+
+<!-- XP TOAST -->
+<div class="xp-toast" id="xp-toast">+10 XP ⚡</div>
+
+<!-- ══ HOME SCREEN ══ -->
+<div class="screen" id="home-screen">
+  <div class="topbar">
+    <div class="logo">Path <span>Abroad</span> ✈</div>
+    <div class="xp-wrap">
+      <div class="xp-label"><span>XP</span><span id="xp-val">35 / 100</span></div>
+      <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:35%"></div></div>
+    </div>
+    <div class="streak">🔥 <span id="streak-val">3</span></div>
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+  </div>
+  <div class="content">
+    <div class="greeting">Welcome back, Amara 👋</div>
+    <div class="subtext">You're 35% through your journey. Keep going!</div>
+    <div class="next-card">
+      <div class="next-label">⚡ Up next</div>
+      <div class="next-title">Write your Academic Profile and share the link with your mentor</div>
+      <button class="next-btn" onclick="openModule(1)">Continue →</button>
+<button class="next-btn" style="margin-top:10px;background:#0d1b2a;color:#e8a020;" onclick="openMessages()">✉️ Messages</button>
+    </div>
+    <div class="sec-label">Your journey</div>
+    <div class="path">
+
+      <div class="module done" onclick="openModule(0)">
+        <div class="mod-icon">🎯</div>
+        <div class="mod-info">
+          <div class="mod-num">Module 1</div>
+          <div class="mod-title">Know Yourself First</div>
+          <div class="mod-sub">8 / 8 tasks completed</div>
+          <div class="prog-track"><div class="prog-fill fill-green" style="width:100%"></div></div>
+        </div>
+        <span class="mod-badge badge-done">✓ Done</span>
+      </div>
+      <div class="connector"></div>
+      <div class="module active" onclick="openModule(1)">
+        <div class="mod-icon">🔍</div>
+        <div class="mod-info">
+          <div class="mod-num">Module 2</div>
+          <div class="mod-title">Find the Right Programmes</div>
+          <div class="mod-sub">3 of 7 tasks done</div>
+          <div class="prog-track"><div class="prog-fill fill-gold" style="width:43%"></div></div>
+        </div>
+        <span class="mod-badge badge-active">In progress</span>
+      </div>
+      <div class="connector"></div>
+      <div class="module locked">
+        <div class="mod-icon">👨‍🏫</div>
+        <div class="mod-info">
+          <div class="mod-num">Module 3</div>
+          <div class="mod-title">Find Professors</div>
+          <div class="mod-sub">Complete M2 to unlock</div>
+        </div>
+        <span class="mod-badge badge-locked">🔒</span>
+      </div>
+      <div class="connector"></div>
+      <div class="module locked">
+        <div class="mod-icon">✉️</div>
+        <div class="mod-info">
+          <div class="mod-num">Module 4</div>
+          <div class="mod-title">Email Professors</div>
+          <div class="mod-sub">Locked</div>
+        </div>
+        <span class="mod-badge badge-locked">🔒</span>
+      </div>
+      <div class="connector"></div>
+      <div class="module locked">
+        <div class="mod-icon">💰</div>
+        <div class="mod-info">
+          <div class="mod-num">Module 5</div>
+          <div class="mod-title">Scholarships</div>
+          <div class="mod-sub">Locked</div>
+        </div>
+        <span class="mod-badge badge-locked">🔒</span>
+      </div>
+      <div class="connector"></div>
+      <div class="module locked">
+        <div class="mod-icon">📄</div>
+        <div class="mod-info">
+          <div class="mod-num">Module 6</div>
+          <div class="mod-title">Documents</div>
+          <div class="mod-sub">Locked</div>
+        </div>
+        <span class="mod-badge badge-locked">🔒</span>
+      </div>
+      <div class="connector"></div>
+      <div class="module locked">
+        <div class="mod-icon">✍️</div>
+        <div class="mod-info">
+          <div class="mod-num">Module 7</div>
+          <div class="mod-title">SOP Writing</div>
+          <div class="mod-sub">Locked</div>
+        </div>
+        <span class="mod-badge badge-locked">🔒</span>
+      </div>
+      <div class="connector"></div>
+      <div class="module locked">
+        <div class="mod-icon">🚀</div>
+        <div class="mod-info">
+          <div class="mod-num">Module 8</div>
+          <div class="mod-title">Apply</div>
+          <div class="mod-sub">Locked</div>
+        </div>
+        <span class="mod-badge badge-locked">🔒</span>
+      </div>
+      <div class="connector"></div>
+      <div class="module locked">
+        <div class="mod-icon">🛂</div>
+        <div class="mod-info">
+          <div class="mod-num">Module 9</div>
+          <div class="mod-title">Visa & Pre-Departure</div>
+          <div class="mod-sub">Locked</div>
+        </div>
+        <span class="mod-badge badge-locked">🔒</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODULE SCREEN ══ -->
+<div class="screen offscreen-right" id="module-screen">
+  <div class="mod-header">
+    <button class="back-btn" onclick="goHome()">← Back to journey</button>
+    <div class="mod-header-icon" id="mod-icon">🔍</div>
+    <div class="mod-header-num" id="mod-num">Module 2</div>
+    <div class="mod-header-title" id="mod-title">Find the Right Programmes</div>
+    <div class="mod-header-sub" id="mod-sub">Research universities and identify the right fit</div>
+    <div class="mod-prog-wrap">
+      <div class="mod-prog-label"><span id="mod-prog-label">3 of 7 tasks done</span><span id="mod-prog-pct">43%</span></div>
+      <div class="mod-prog-track"><div class="mod-prog-fill" id="mod-prog-fill" style="width:43%"></div></div>
+    </div>
+  </div>
+  <div class="tasks-content" id="tasks-content"></div>
+</div>
+<!-- ══ MESSAGES SCREEN ══ -->
+<div class="screen offscreen-right" id="messages-screen">
+  <div class="mod-header">
+    <button class="back-btn" onclick="goHome()">← Back to journey</button>
+    <div class="mod-header-icon">✉️</div>
+    <div class="mod-header-num">Inbox</div>
+    <div class="mod-header-title">Messages</div>
+    <div class="mod-header-sub">Your private conversation with your mentor</div>
+  </div>
+  <div style="display:flex;gap:3px;background:var(--bg2);padding:12px 20px;border-bottom:1px solid var(--border);">
+    <button class="msg-tab on" id="tab-inbox" onclick="switchMsgTab('inbox')">📥 Inbox</button>
+    <button class="msg-tab" id="tab-sent" onclick="switchMsgTab('sent')">📤 Sent</button>
+    <button class="compose-btn" onclick="switchMsgTab('compose')">✏️ New</button>
+  </div>
+  <div class="tasks-content" id="msg-content">
+    <div style="color:var(--text2);text-align:center;padding:40px 0;font-size:0.85rem;">Loading messages…</div>
+  </div>
+</div>
+<script>
+const MODULES = [
+  {
+    icon:'🎯', num:'Module 1', title:'Know Yourself First',
+    sub:'Build your academic profile before anything else',
+    tasks:[
+      {txt:'Apply for international passport at NIS online portal', hint:'passport.immigration.gov.ng — Allow 2–3 months'},
+      {txt:'Request unofficial transcripts from university registry', hint:'Get 5 copies for multiple applications'},
+      {txt:'Write 1-page Academic Profile and share the link with your mentor', hint:'Google Doc is fine. First draft — don\'t overthink.'},
+      {txt:'Create your academic CV (education, CGPA, projects, skills, awards)', hint:''},
+      {txt:'Set up Google Scholar profile', hint:'Add your name, university, any projects'},
+      {txt:'Shortlist 10 programmes on FindAMasters.com', hint:''},
+      {txt:'Create a University Tracker spreadsheet', hint:'Name, Country, Deadline, Funding, Status'},
+      {txt:'Define your specific research interest in 1–2 sentences', hint:'e.g. adversarial robustness in AI for low-resource NLP'},
+    ]
+  },
+  {
+    icon:'🔍', num:'Module 2', title:'Find the Right Programmes',
+    sub:'Research universities and identify the right fit',
+    tasks:[
+      {txt:'Use FindAMasters.com — shortlist 10 funded programmes', hint:'Filter by country and funding type'},
+      {txt:'Use MastersPortal.eu — add 5 more options', hint:'Compare tuition and funding'},
+      {txt:'Identify deadlines for your top 10 universities', hint:'Add to your tracker spreadsheet'},
+      {txt:'Research Canada research-based MSc/PhD programmes', hint:'Memorial, Manitoba, Alberta, Dalhousie'},
+      {txt:'Research Germany programmes via DAAD', hint:'daad.de/en/ — near zero tuition'},
+      {txt:'Research Australia RTP scholarship programmes', hint:'Monash, Melbourne, ANU, UNSW'},
+      {txt:'Finalise your shortlist of 8 universities', hint:'2 stretch, 4 target, 2 safety'},
+    ]
+  }
+];
+
+let currentModule = 0;
+let taskDone = {};
+let xp = 35;
+const XP_PER_TASK = 10;
+
+function openModule(idx) {
+  currentModule = idx;
+  const mod = MODULES[idx];
+  document.getElementById('mod-icon').textContent = mod.icon;
+  document.getElementById('mod-num').textContent = mod.num;
+  document.getElementById('mod-title').textContent = mod.title;
+  document.getElementById('mod-sub').textContent = mod.sub;
+
+  const done = (taskDone[idx]||[]).filter(Boolean).length;
+  const total = mod.tasks.length;
+  const pct = Math.round(done/total*100);
+  document.getElementById('mod-prog-label').textContent = done + ' of ' + total + ' tasks done';
+  document.getElementById('mod-prog-pct').textContent = pct + '%';
+  document.getElementById('mod-prog-fill').style.width = pct + '%';
+
+  renderTasks(idx);
+
+  document.getElementById('home-screen').classList.add('offscreen-left');
+  document.getElementById('module-screen').classList.remove('offscreen-right');
+}
+
+function goHome() {
+  document.getElementById('home-screen').classList.remove('offscreen-left');
+  document.getElementById('module-screen').classList.add('offscreen-right');
+}
+
+function renderTasks(idx) {
+  const mod = MODULES[idx];
+  if(!taskDone[idx]) taskDone[idx] = new Array(mod.tasks.length).fill(false);
+  let html = '';
+  mod.tasks.forEach((t,i) => {
+    const done = taskDone[idx][i];
+    html += `<div class="task-card${done?' done':''}" id="tc-${i}">
+      <div class="task-number">Task ${i+1} of ${mod.tasks.length}</div>
+      <div class="task-text">${t.txt}</div>
+      ${t.hint ? `<div class="task-hint">${t.hint}</div>` : ''}
+      <div class="task-done-label">✓ Completed!</div>
+      <div class="note-wrap">
+        <div class="note-label">Your note</div>
+        <textarea class="note-input" rows="2" placeholder="Add a note or link for your mentor…" id="note-${i}"></textarea>
+        <button class="save-note-btn" onclick="saveNote(${i})">Save note</button>
+      </div>
+      <br/>
+      <button class="complete-btn${done?' done-btn':''}" id="btn-${i}" onclick="completeTask(${i})" ${done?'disabled':''}>
+        ${done ? '✓ Completed' : '✅ Mark as complete'}
+      </button>
+    </div>`;
+  });
+  document.getElementById('tasks-content').innerHTML = html;
+}
+
+function completeTask(i) {
+  const idx = currentModule;
+  taskDone[idx][i] = true;
+  xp = Math.min(100, xp + XP_PER_TASK);
+
+  const card = document.getElementById('tc-'+i);
+  const btn = document.getElementById('btn-'+i);
+  card.classList.add('done');
+  btn.textContent = '✓ Completed';
+  btn.classList.add('done-btn');
+  btn.disabled = true;
+
+  // Update progress
+  const done = taskDone[idx].filter(Boolean).length;
+  const total = MODULES[idx].tasks.length;
+  const pct = Math.round(done/total*100);
+  document.getElementById('mod-prog-label').textContent = done + ' of ' + total + ' tasks done';
+  document.getElementById('mod-prog-pct').textContent = pct + '%';
+  document.getElementById('mod-prog-fill').style.width = pct + '%';
+
+  // Update XP bar
+  document.getElementById('xp-fill').style.width = xp + '%';
+  document.getElementById('xp-val').textContent = xp + ' / 100';
+
+  // Show XP toast
+  const toast = document.getElementById('xp-toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+function saveNote(i) {
+  const note = document.getElementById('note-'+i).value;
+  const btn = event.target;
+  btn.textContent = 'Saved ✓';
+  btn.style.background = '#27ae60';
+  setTimeout(() => { btn.textContent = 'Save note'; btn.style.background = ''; }, 2000);
+}
+
+function openMessages() {
+  document.getElementById('home-screen').classList.add('offscreen-left');
+  document.getElementById('messages-screen').classList.remove('offscreen-right');
+  switchMsgTab('inbox');
+}
+
+function openMessages() {
+  document.getElementById('home-screen').classList.add('offscreen-left');
+  document.getElementById('messages-screen').classList.remove('offscreen-right');
+  switchMsgTab('inbox');
+}
+
+function openMessages() {
+  document.getElementById('home-screen').classList.add('offscreen-left');
+  document.getElementById('messages-screen').classList.remove('offscreen-right');
+  switchMsgTab('inbox');
+}
+function switchMsgTab(tab) {
+  document.querySelectorAll('.msg-tab').forEach(t => t.classList.remove('on'));
+  if(tab === 'inbox') {
+    document.getElementById('tab-inbox').classList.add('on');
+    showInbox();
+  } else if(tab === 'sent') {
+    document.getElementById('tab-sent').classList.add('on');
+    showSent();
+  } else if(tab === 'compose') {
+    showCompose();
+  }
+}
+
+const SAMPLE_MSGS = [
+  {id:1, from:'Mentor', subject:'Welcome to Path Abroad!', body:'Hi Amara,\n\nWelcome to the programme! I have reviewed your profile and I am excited to work with you.\n\nPlease start with Module 1 and complete your Academic Profile first. Share the Google Doc link in your task note when done.\n\nLet\'s get to work!\n\nYour mentor', time:'2h ago', read:false},
+  {id:2, from:'Mentor', subject:'Your SOP draft feedback', body:'Hi Amara,\n\nI have reviewed your SOP draft. Overall it is a strong start.\n\nKey points:\n- Your opening hook is good but make it more specific\n- Para 3 needs more detail on your research angle\n- Para 4 — name the professor specifically\n\nRevise and share the updated version.\n\nYour mentor', time:'Yesterday', read:true},
+];
+
+function showInbox() {
+  if(!SAMPLE_MSGS.length) {
+    document.getElementById('msg-content').innerHTML = '<div style="color:var(--text2);text-align:center;padding:40px 0;font-size:0.85rem;">No messages yet.</div>';
+    return;
+  }
+  let html = '';
+  SAMPLE_MSGS.forEach(m => {
+    html += `<div class="msg-row${m.read?'':' unread'}" onclick="openMsg(${m.id})">
+      <div class="msg-from"><span>${m.read?'':'<span class="unread-dot"></span>'}${m.from}</span><span class="msg-time">${m.time}</span></div>
+      <div class="msg-subject">${m.subject}</div>
+      <div class="msg-preview">${m.body.substring(0,60)}…</div>
+    </div>`;
+  });
+  document.getElementById('msg-content').innerHTML = html;
+}
+
+function showSent() {
+  document.getElementById('msg-content').innerHTML = '<div style="color:var(--text2);text-align:center;padding:40px 0;font-size:0.85rem;">No sent messages yet.</div>';
+}
+
+function openMsg(id) {
+  const m = SAMPLE_MSGS.find(x => x.id === id);
+  if(!m) return;
+  m.read = true;
+  document.getElementById('msg-content').innerHTML = `
+    <div class="msg-detail">
+      <button class="msg-back" onclick="switchMsgTab('inbox')">← Back</button>
+      <div class="msg-detail-subject">${m.subject}</div>
+      <div class="msg-detail-meta">From: <strong>${m.from}</strong> · ${m.time}</div>
+      <div class="msg-detail-body">${m.body}</div>
+      <div class="reply-label">Reply</div>
+      <textarea class="reply-input" rows="4" placeholder="Write your reply…" id="reply-text"></textarea>
+      <button class="reply-btn" onclick="sendReply()">Send Reply →</button>
+      <div id="reply-status" style="margin-top:10px;font-size:0.82rem;text-align:center;"></div>
+    </div>`;
+}
+
+function showCompose() {
+  document.getElementById('msg-content').innerHTML = `
+    <div class="compose-wrap">
+      <button class="msg-back" onclick="switchMsgTab('inbox')">← Back</button>
+      <label class="compose-label">To</label>
+      <input class="compose-input" value="Mentor" disabled style="opacity:0.6;"/>
+      <label class="compose-label">Subject</label>
+      <input class="compose-input" id="c-subject" placeholder="What is this about?"/>
+      <label class="compose-label">Message</label>
+      <textarea class="compose-body" rows="6" id="c-body" placeholder="Write your message…"></textarea>
+      <button class="send-btn" onclick="sendMsg()">Send Message →</button>
+      <div id="send-status" style="margin-top:10px;font-size:0.82rem;text-align:center;"></div>
+    </div>`;
+}
+
+function sendReply() {
+  const body = document.getElementById('reply-text').value.trim();
+  const st = document.getElementById('reply-status');
+  if(!body){ st.textContent='Please write a reply.'; st.style.color='#e74c3c'; return; }
+  st.textContent='✓ Reply sent!'; st.style.color='#27ae60';
+  setTimeout(() => switchMsgTab('sent'), 1500);
+}
+
+function sendMsg() {
+  const subject = document.getElementById('c-subject').value.trim();
+  const body = document.getElementById('c-body').value.trim();
+  const st = document.getElementById('send-status');
+  if(!subject){ st.textContent='Please enter a subject.'; st.style.color='#e74c3c'; return; }
+  if(!body){ st.textContent='Please write a message.'; st.style.color='#e74c3c'; return; }
+  st.textContent='✓ Message sent!'; st.style.color='#27ae60';
+  setTimeout(() => switchMsgTab('sent'), 1500);
+}
+
+
+
+function toggleTheme() {
+  const body = document.body;
+  const btn = document.querySelector('.theme-btn');
+  if(body.classList.contains('dark')) {
+    body.classList.replace('dark','light');
+    btn.textContent = '☀️';
+  } else {
+    body.classList.replace('light','dark');
+    btn.textContent = '🌙';
+  }
+}
+</script>
+function openMessages() {
+  document.getElementById('home-screen').classList.add('offscreen-left');
+  document.getElementById('messages-screen').classList.remove('offscreen-right');
+  switchMsgTab('inbox');
+}
+
+function goHome() {
+  document.getElementById('home-screen').classList.remove('offscreen-left');
+  document.getElementById('module-screen').classList.add('offscreen-right');
+  document.getElementById('messages-screen').classList.add('offscreen-right');
+}
+
+function switchMsgTab(tab) {
+  document.querySelectorAll('.msg-tab').forEach(t => t.classList.remove('on'));
+  if(tab === 'inbox') {
+    document.getElementById('tab-inbox').classList.add('on');
+    showInbox();
+  } else if(tab === 'sent') {
+    document.getElementById('tab-sent').classList.add('on');
+    showSent();
+  } else if(tab === 'compose') {
+    showCompose();
+  }
+}
+
+// Sample messages for preview
+const SAMPLE_MSGS = [
+  {id:1, from:'Mentor', subject:'Welcome to Path Abroad!', body:'Hi Amara,\n\nWelcome to the programme! I have reviewed your profile and I am excited to work with you.\n\nPlease start with Module 1 and complete your Academic Profile first. Share the Google Doc link in your task note when done.\n\nLet\'s get to work!\n\nYour mentor', time:'2h ago', read:false},
+  {id:2, from:'Mentor', subject:'Your SOP draft feedback', body:'Hi Amara,\n\nI have reviewed your SOP draft. Overall it is a strong start.\n\nKey points:\n- Your opening hook is good but make it more specific\n- Para 3 needs more detail on your research angle\n- Para 4 — name the professor specifically\n\nRevise and share the updated version.\n\nYour mentor', time:'Yesterday', read:true},
+];
+
+function showInbox() {
+  if(!SAMPLE_MSGS.length) {
+    document.getElementById('msg-content').innerHTML = '<div style="color:var(--text2);text-align:center;padding:40px 0;font-size:0.85rem;">No messages yet. Your mentor will reach out here.</div>';
+    return;
+  }
+  let html = '';
+  SAMPLE_MSGS.forEach(m => {
+    html += `<div class="msg-row${m.read?'':' unread'}" onclick="openMsg(${m.id})">
+      <div class="msg-from"><span>${m.read?'':'<span class="unread-dot"></span>'}${m.from}</span><span class="msg-time">${m.time}</span></div>
+      <div class="msg-subject">${m.subject}</div>
+      <div class="msg-preview">${m.body.substring(0,60)}…</div>
+    </div>`;
+  });
+  document.getElementById('msg-content').innerHTML = html;
+}
+
+function showSent() {
+  document.getElementById('msg-content').innerHTML = '<div style="color:var(--text2);text-align:center;padding:40px 0;font-size:0.85rem;">No sent messages yet.</div>';
+}
+
+function openMsg(id) {
+  const m = SAMPLE_MSGS.find(x => x.id === id);
+  if(!m) return;
+  m.read = true;
+  document.getElementById('msg-content').innerHTML = `
+    <div class="msg-detail">
+      <button class="msg-back" onclick="switchMsgTab('inbox')">← Back</button>
+      <div class="msg-detail-subject">${m.subject}</div>
+      <div class="msg-detail-meta">From: <strong>${m.from}</strong> · ${m.time}</div>
+      <div class="msg-detail-body">${m.body}</div>
+      <div class="reply-label">Reply</div>
+      <textarea class="reply-input" rows="4" placeholder="Write your reply…" id="reply-text"></textarea>
+      <button class="reply-btn" onclick="sendReply()">Send Reply →</button>
+      <div id="reply-status" style="margin-top:10px;font-size:0.82rem;text-align:center;"></div>
+    </div>`;
+}
+
+function showCompose() {
+  document.getElementById('msg-content').innerHTML = `
+    <div class="compose-wrap">
+      <button class="msg-back" onclick="switchMsgTab('inbox')">← Back</button>
+      <label class="compose-label">To</label>
+      <input class="compose-input" value="Mentor" disabled style="opacity:0.6;"/>
+      <label class="compose-label">Subject</label>
+      <input class="compose-input" id="c-subject" placeholder="What is this about?"/>
+      <label class="compose-label">Message</label>
+      <textarea class="compose-body" rows="6" id="c-body" placeholder="Write your message…"></textarea>
+      <button class="send-btn" onclick="sendMsg()">Send Message →</button>
+      <div id="send-status" style="margin-top:10px;font-size:0.82rem;text-align:center;"></div>
+    </div>`;
+}
+
+function sendReply() {
+  const body = document.getElementById('reply-text').value.trim();
+  const st = document.getElementById('reply-status');
+  if(!body){ st.textContent='Please write a reply.'; st.style.color='#e74c3c'; return; }
+  st.textContent='✓ Reply sent!'; st.style.color='#27ae60';
+  setTimeout(() => switchMsgTab('sent'), 1500);
+}
+
+function sendMsg() {
+  const subject = document.getElementById('c-subject').value.trim();
+  const body = document.getElementById('c-body').value.trim();
+  const st = document.getElementById('send-status');
+  if(!subject){ st.textContent='Please enter a subject.'; st.style.color='#e74c3c'; return; }
+  if(!body){ st.textContent='Please write a message.'; st.style.color='#e74c3c'; return; }
+  st.textContent='✓ Message sent!'; st.style.color='#27ae60';
+  setTimeout(() => switchMsgTab('sent'), 1500);
+}
+</body>
+</html>

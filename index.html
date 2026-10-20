@@ -619,6 +619,72 @@ graduate:{name:'Returning graduate',short:'Graduate',modules:[
    ['Write SOP draft 1 (600 to 800 words) for your top programme','Paste the link.'],
    ['Revise to draft 2 after mentor feedback','Paste the link.'],
    ['Build an application calendar','Each programme and scholarship: deadline, documents ready (Yes/No), next action.']])}
+]},
+
+jamb:{name:'JAMB UTME preparation',short:'JAMB',modules:[
+ {title:'Setup & Foundations',goal:'Get your tools ready and fix the basics that every later topic builds on.',
+  guide:['Your diagnostic showed strong Biology, and gaps in Chemistry foundations and Physics calculations. This month fixes those first.','Study in your early-morning slot every day and log it in the Prep tab. Small daily work beats long weekend sessions.'],
+  tips:['Build your own formula sheet. Writing it yourself is how you learn it.','Keep one notebook per subject for mistakes and corrections.','Do every practice set with a timer.'],
+  links:[L('https://www.jamb.gov.ng','JAMB'),L('https://nimc.gov.ng','NIMC (NIN)')],
+  tasks:T([
+   ['Confirm you have your NIN slip ready for JAMB registration','Write Yes or No. Do not type your NIN number here.'],
+   ['Install the CBT practice app and do one timed test per subject','Record the four scores and the time you took.'],
+   ['Build your Physics formula sheet: motion, energy, electricity','Each formula, what every letter means, and its unit. Photo to your Drive, paste the link.'],
+   ['Chemistry: atomic number, mass number, isotopes and electron configuration','Notes for the first 20 elements. Photo link.'],
+   ['Solve 20 mole-concept questions','Score, and the numbers of the ones you got wrong.'],
+   ['English: the vowel sounds with 3 example words each','Photo link to your notes.'],
+   ['Download the UTME syllabus for your four subjects','Paste where you saved it.']])},
+ {title:'Core Topics I',goal:'Calculations in Physics and Chemistry, classification in Biology, concord and stress in English.',
+  guide:['Work from past questions on each topic. When you get one wrong, write the correct working in your mistakes notebook.'],
+  tips:['Physics: write the formula, substitute, then calculate. Never skip the first step.','English stress: learn the common patterns, then drill with past questions.'],
+  links:[],
+  tasks:T([
+   ['Physics: 30 questions on motion and energy','Score and time taken.'],
+   ['Physics: 30 questions on Ohm\'s law and series/parallel circuits','Score and time taken.'],
+   ['Chemistry: 30 questions on equations and stoichiometry','Score and time taken.'],
+   ['Biology: classification summary table','Kingdoms, key features and examples. Photo link.'],
+   ['English: 10 concord rules with an example each',''],
+   ['English: 40 oral English questions (stress and vowels)','Score.'],
+   ['Full timed mock in all four subjects','Record it in the Prep tab too.']])},
+ {title:'Core Topics II & Registration',goal:'Finish the hard Chemistry topics, cover waves and heat, and register for JAMB.',
+  guide:['JAMB registration usually opens early in the year. Agree your course and institution with your mentor before you register.'],
+  tips:['Register early; popular centres fill up.'],
+  links:[L('https://www.jamb.gov.ng','JAMB')],
+  tasks:T([
+   ['Register for UTME once registration opens','Date registered, course and institution chosen, exam town.'],
+   ['Chemistry: electrolysis notes and 20 questions','Score.'],
+   ['Organic chemistry table: alkanes, alkenes, alkynes, alkanols, acids','General formula, example and test for each. Photo link.'],
+   ['Physics: 30 questions on waves and heat','Score.'],
+   ['Biology: 40 questions on genetics and ecology','Score.'],
+   ['English: 5 timed comprehension passages','Scores.'],
+   ['Read the first half of the JAMB novel','5-line summary of each chapter read.']])},
+ {title:'Past Questions & Speed',goal:'Cover the full syllabus and get faster under time pressure.',
+  guide:['From now on, timed mocks drive the plan. Your scores show which topics still need work.'],
+  tips:['Aim for about 40 seconds per question.','Skip and return. Never leave a question unanswered.'],
+  links:[],
+  tasks:T([
+   ['Finish the JAMB novel','Chapter summaries and main characters.'],
+   ['Do 2 timed mocks a week this month','Record each in the Prep tab. Write how many you did.'],
+   ['Mistakes review: your 20 most common errors and the fix for each',''],
+   ['Syllabus check: topics not yet covered in each subject','List them.'],
+   ['Agree your final course and institution with your mentor','Based on your mock average.']])},
+ {title:'Exam Simulation',goal:'Sit full exams in real conditions until the format feels routine.',
+  guide:['Sit each mock at the same time of day as your exam slot, in one sitting, phone on silent.'],
+  tips:[],links:[],
+  tasks:T([
+   ['Do 3 full timed mocks a week','Record each in the Prep tab. Write your average.'],
+   ['Retest your 3 weakest topics in each subject','Before and after scores.'],
+   ['If you sit the JAMB mock exam, record your scores','Write "Not applicable" if not.'],
+   ['Find the Post-UTME screening format for your chosen university','Exam or O\'Level aggregate? Which subjects? Link.']])},
+ {title:'Final Revision & Exam',goal:'Revise calmly, arrive prepared, then start Post-UTME preparation.',
+  guide:['The last weeks are for revision and rest, not new topics.'],
+  tips:['Print your exam slip as soon as it is released.','Visit the centre before exam day if you can.','Sleep well the night before.'],
+  links:[L('https://www.jamb.gov.ng','JAMB')],
+  tasks:T([
+   ['Write your revision plan for the last 4 weeks','Day by day.'],
+   ['Print your exam slip and confirm centre, date and time',''],
+   ['Write your UTME result','Score per subject and total.'],
+   ['Start Post-UTME preparation','What you are studying and from which past questions.']])}
 ]}
 };
 
@@ -626,6 +692,7 @@ const PQ=a=>a.map((q,i)=>({k:'q'+(i+1),q}));
 const PROFILE_Q={
   nursing:PQ(['Phone / WhatsApp number','University and nursing programme','Current level and expected graduation year','Current CGPA and scale (e.g. 3.9/5.0)','International passport? (Yes / No / In process)','Phone only, or laptop access sometimes?','IELTS, OET or TOEFL taken? Score?',"Goal abroad: work as a nurse, a funded master's, or both?",'Countries you are considering, and why','Nursing areas you enjoy most','Volunteering, leadership or clinical experience so far','Biggest obstacle right now']),
   graduate:PQ(['Phone / WhatsApp number','University, course and graduation year','Degree class and CGPA','NYSC completed? (Yes / No / Exempted)','Work history since graduation','Phone only, or laptop access?','International passport?','IELTS or TOEFL taken? Score?','What you want to study abroad, and why','Countries you are considering, and why','Can you get your transcript? How long does it take?','Biggest obstacle right now']),
+  jamb:PQ(['Phone / WhatsApp number','O\'Level results (subject, grade, number of sittings)','Past UTME attempts and scores','Course you want, and why','Universities you are considering','Your daily schedule (work, internship, travel)','Phone, data and study materials you have','Biggest obstacle right now']),
   general:PQ(['Phone / WhatsApp number','University, course and graduation year (or expected)','Degree class and CGPA','Final-year project topic','Work or research experience','International passport?','IELTS or TOEFL taken? Score?','Research interest in one sentence','Countries you are considering, and why','Biggest obstacle right now'])
 };
 
@@ -665,7 +732,7 @@ const stateChip=s=>`<span class="chip ${MS[s][0]}">${MS[s][1]}</span>`;
 // ── DATA CACHE ─────────────────────────────────────────────────────────
 // Screens read from C synchronously. Live mode fills it from Firestore
 // listeners; demo mode fills it with sample data.
-const C={users:{},progress:{},messages:[],log:{}};
+const C={users:{},progress:{},messages:[],log:{},prep:{}};
 const listeners=new Set();
 function emit(){listeners.forEach(f=>f());}
 const fail=e=>{console.error(e);toast('Could not save. Check your connection.');};
@@ -679,6 +746,7 @@ function loadSample(){
         profile:{q1:'0803 000 0000',q2:'BNSc Nursing, state university',q3:'300 level, graduating 2028',q4:'4.1/5.0',q5:'No',q6:'Phone only',q7:'Not yet'}},
     s2:{uid:'s2',name:'Tunde Bello',email:'tunde@example.com',role:'student',status:'approved',field:'Microbiology, graduated 2016',track:'graduate',startDate:daysAgo(35),unlockedModule:2,
         profile:{q1:'0806 000 0000',q2:'BSc Microbiology, 2016',q3:'Second Class Lower, 2.8/5.0',q4:'Yes',q5:'Lab assistant, 2017 to now',q6:'Phone, laptop at work',q7:'Yes',q8:'Not yet',q9:'Public health',q10:'UK or Germany',q11:'Yes, about 6 weeks',q12:'My degree class'}},
+    s3:{uid:'s3',name:'Bisi Ade',email:'bisi@example.com',role:'student',status:'approved',field:'JAMB 2027, Nursing',track:'jamb',startDate:daysAgo(10),unlockedModule:1,examDate:iso(new Date(NOW+180*DAY)),profile:{}},
     p1:{uid:'p1',name:'Kemi Adeyemi',email:'kemi@example.com',role:'student',status:'pending',field:'Civil Engineering'}
    },
    progress:{
@@ -704,7 +772,13 @@ function loadSample(){
     {id:'a3',uid:'s1',from:'s1',body:'Thank you sir. I have submitted task 2 and I am working on task 3 again.',at:NOW-5*3600000,read:false},
     {id:'b1',uid:'s2',from:'MENTOR',body:'Module 2 is open. Start by choosing your field, then find programmes that accept your degree class.',at:NOW-6*DAY,read:true}
    ],
-   log:{s1:[{id:'l1',date:daysAgo(38),topic:'Kick-off call',notes:'Agreed the 6-month plan. Phone only, so all long work goes in Google Docs.',action:'Set up Gmail and Drive folder',due:daysAgo(33)}]}
+   log:{s1:[{id:'l1',date:daysAgo(38),topic:'Kick-off call',notes:'Agreed the 6-month plan. Phone only, so all long work goes in Google Docs.',action:'Set up Gmail and Drive folder',due:daysAgo(33)}],s3:[{id:'l2',date:daysAgo(3),topic:'Weekly call',notes:'Went through the diagnostic. Chemistry foundations first.',action:'Build the Physics formula sheet',owner:'student',due:daysAgo(-4),held:'held'}]},
+   prep:{s3:{
+    logs:[{id:daysAgo(0),subjects:['phy','chem'],minutes:120,topics:"Ohm's law, atomic structure",conf:3,stuck:''},{id:daysAgo(1),subjects:['eng'],minutes:90,topics:'Vowel sounds',conf:2,stuck:'I mix up the diphthongs in "day" and "die"'},{id:daysAgo(2),subjects:['bio','chem'],minutes:120,topics:'Classification, mole concept',conf:3,stuck:''}],
+    mocks:[{id:'k1',date:daysAgo(9),eng:52,bio:57,chem:47,phy:47,minutes:120},{id:'k2',date:daysAgo(2),eng:55,bio:60,chem:50,phy:53,minutes:115}],
+    ledger:[{id:'g1',item:'Phone shipping',category:'Phone & data',amount:30,currency:'EUR',date:daysAgo(5),ref:'',status:'received',confirmedAt:NOW-3*DAY},{id:'g2',item:'CBT app activation',category:'CBT app',amount:3000,currency:'NGN',date:daysAgo(1),ref:'TRF 0042',status:'sent'}],
+    meta:[{id:'commitments',acceptedMentorAt:NOW-9*DAY}]
+   }}
   });
 }
 
@@ -715,7 +789,8 @@ const Store={
   pending:()=>Object.values(C.users).filter(u=>u.role==='student'&&u.status==='pending'),
   tasks:uid=>C.progress[uid]||(C.progress[uid]={}),
   thread:uid=>C.messages.filter(m=>m.uid===uid).sort((a,b)=>(a.at||0)-(b.at||0)),
-  log:uid=>C.log[uid]||(C.log[uid]=[])
+  log:uid=>C.log[uid]||(C.log[uid]=[]),
+  prep:uid=>C.prep[uid]||(C.prep[uid]={})
 };
 // Applies a review to the cache and works out whether the next module opens.
 function applyReview(uid,id,status,comment){
@@ -740,7 +815,10 @@ const MockWrites={
   send(uid,from,body,task){const x={id:'m'+Math.random().toString(36).slice(2),uid,from,body,at:Date.now(),read:false};if(task)x.task=task;C.messages.push(x);emit();},
   markRead(uid,me,task){C.messages.forEach(m=>{if(m.uid===uid&&m.from!==me&&(task?m.task===task:!m.task))m.read=true;});},
   addLog(uid,x){Store.log(uid).push({id:'l'+Date.now(),...x});emit();},
-  delLog(uid,id){C.log[uid]=Store.log(uid).filter(x=>x.id!==id);emit();}
+  delLog(uid,id){C.log[uid]=Store.log(uid).filter(x=>x.id!==id);emit();},
+  prepSet(uid,kind,id,v){const P=Store.prep(uid),L=P[kind]||(P[kind]=[]),i=L.findIndex(x=>x.id===id);if(i>=0)Object.assign(L[i],v);else L.push({id,...v});emit();},
+  prepAdd(uid,kind,v){Store.prepSet(uid,kind,kind[0]+Date.now(),v);},
+  prepDel(uid,kind,id){const P=Store.prep(uid);P[kind]=(P[kind]||[]).filter(x=>x.id!==id);emit();}
 };
 
 // ── STORE: writes, live Firebase ───────────────────────────────────────
@@ -770,7 +848,10 @@ const FireWrites={
   send(uid,from,body,task){const v={uid,from,body,at:fb.serverTimestamp(),read:false};if(task)v.task=task;fb.addDoc(fb.collection(db,'messages'),v).catch(fail);},
   markRead(uid,me,task){C.messages.forEach(m=>{if(m.uid===uid&&m.from!==me&&(task?m.task===task:!m.task)&&!m.read&&!marking.has(m.id)){marking.add(m.id);m.read=true;fb.updateDoc(fb.doc(db,'messages',m.id),{read:true}).catch(()=>marking.delete(m.id));}});},
   addLog(uid,x){fb.addDoc(fb.collection(db,'meetings',uid,'log'),x).catch(fail);},
-  delLog(uid,id){fb.deleteDoc(fb.doc(db,'meetings',uid,'log',id)).catch(fail);}
+  delLog(uid,id){fb.deleteDoc(fb.doc(db,'meetings',uid,'log',id)).catch(fail);},
+  prepSet(uid,kind,id,v){fb.setDoc(fb.doc(db,'prep',uid,kind,id),v,{merge:true}).catch(fail);},
+  prepAdd(uid,kind,v){fb.addDoc(fb.collection(db,'prep',uid,kind),v).catch(fail);},
+  prepDel(uid,kind,id){fb.deleteDoc(fb.doc(db,'prep',uid,kind,id)).catch(fail);}
 };
 Object.assign(Store,DEMO?MockWrites:FireWrites);
 
@@ -782,7 +863,7 @@ function topBar(){return `<header class="top"><img class="brand-i" src="/icon-19
 function navBar(){
   const tabs=V.role==='mentor'
     ?[['home','users','Students',Store.pending().length],['review','inbox','Review',reviewQueue().length],['messages','chat','Messages',unreadMentor()],['settings','gear','Settings',0]]
-    :[['home','home','Home',0],['modules','layers','Modules',0],['messages','chat','Messages',unreadFor(V.uid)],['profile','user','Profile',0],['settings','gear','Settings',0]];
+    :[['home','home','Home',0],...(Store.user(V.uid)?.track==='jamb'?[['prep','target','Prep',0]]:[]),['modules','layers','Modules',0],['messages','chat','Messages',unreadFor(V.uid)],['profile','user','Profile',0],['settings','gear','Settings',0]];
   const on=V.role==='mentor'&&V.stu?'home':V.tab;
   return `<nav class="nav">${tabs.map(([id,ic,l,n])=>`<button class="${on===id?'on':''}" data-a="go" data-tab="${id}">${icon(ic,'lg')}<span>${l}</span>${n?`<span class="dot">${n}</span>`:''}</button>`).join('')}</nav>`;
 }
@@ -816,6 +897,7 @@ function sHome(u){
   const Q=PROFILE_Q[u.track]||PROFILE_Q.general,ans=Q.filter(q=>(u.profile?.[q.k]||'').trim()).length;
   const allDone=o.a===o.t;
   return `<section class="hero"><div class="hero-row"><div class="grow"><div class="ey">${esc(c.short)} track</div><h1>Hi ${esc(first(u.name))}</h1><p>${o.a} of ${o.t} tasks approved</p></div><div class="ring" style="--p:${o.pct}"><span>${o.pct}%</span></div></div></section>
+  ${u.track==='jamb'?prepHomeCard(u):''}
   ${rev.length?`<div class="sec-t">${icon('undo','sm')} Needs your attention</div><div class="stack">${rev.map(([m,k,t])=>taskRow(u,m,k,t)).join('')}</div>`:''}
   ${allDone?`<div class="card mt" style="text-align:center"><h3>Programme complete</h3><p class="hint">Every task is approved. Talk to your mentor about next steps.</p></div>`:`
   <div class="sec-t">Current module</div>
@@ -855,8 +937,7 @@ function sProfile(u){
   <div class="sec-t">About you<span class="sp"></span><span class="sub">${ans}/${Q.length} answered</span></div>
   <div class="card"><p class="hint" style="margin-top:0">Your mentor reads this before advising you. Be honest, and write "Not yet" if something does not apply.</p>
     ${Q.map(q=>`<label class="fl" for="pq-${q.k}">${esc(q.q)}</label><textarea id="pq-${q.k}" class="in" rows="2" data-draft="pq:${q.k}">${esc(V.draft['pq:'+q.k]??P[q.k]??'')}</textarea>`).join('')}
-    <div class="row-btns"><button class="btn" data-a="saveProfile">Save profile</button></div></div>
-  <div class="stack">${stus.length?stus.map(stuCard).join(''):'<div class="empty">No active students yet.</div>'}</div>`;
+    <div class="row-btns"><button class="btn" data-a="saveProfile">Save profile</button></div></div>`;
 }
 
 // ── MENTOR SCREENS ─────────────────────────────────────────────────────
@@ -896,8 +977,8 @@ function mMessages(){
 function mStudent(){
   const u=Store.user(V.stu);if(!u||u.status!=='approved'){V.stu=null;return mHome();}
   const c=cur(u),o=overall(u),un=unreadFrom(u.uid);
-  const tabs=[['progress','Progress'],['profile','Profile'],['log','Log'],['messages','Messages'],['settings','Settings']];
-  const views={progress:mProgress,profile:mProfile,log:mLog,messages:u=>threadView(u.uid,'MENTOR'),settings:mSettings};
+  const tabs=[['progress','Progress'],...(u.track==='jamb'?[['prep','Prep']]:[]),['profile','Profile'],['log','Log'],['messages','Messages'],['settings','Settings']];
+  const views={progress:mProgress,prep:mPrep,profile:mProfile,log:mLog,messages:u=>threadView(u.uid,'MENTOR'),settings:mSettings};
   return `<button class="back" data-a="back">${icon('back','sm')} Students</button>
   <section class="stu-head"><div class="av lg">${esc(initial(u.name))}</div><div class="grow"><h1>${esc(u.name)}</h1><div class="sub">${esc(u.email)}</div><div class="flags"><span class="chip trk">${esc(c.short)}</span><span class="chip st-not_started">Started ${fmt(dt(u.startDate),true)}</span></div></div><div class="ring dark" style="--p:${o.pct}"><span>${o.pct}%</span></div></section>
   <div class="seg">${tabs.map(([id,l])=>`<button class="${V.stuTab===id?'on':''}" data-a="stuTab" data-t="${id}">${l}${id==='messages'&&un&&V.stuTab!=='messages'?`<span class="dot static">${un}</span>`:''}</button>`).join('')}</div>
@@ -921,9 +1002,10 @@ function mLog(u){
   return `<div class="card">
     <div class="grid2"><div><label class="fl">Date</label><input type="date" class="in" data-draft="lgDate" value="${esc(D.lgDate||iso(new Date()))}"></div><div><label class="fl">Topic</label><input class="in" data-draft="lgTopic" value="${esc(D.lgTopic||'')}" placeholder="e.g. CV review call"></div></div>
     <label class="fl">Notes</label><textarea class="in" rows="3" data-draft="lgNotes">${esc(D.lgNotes||'')}</textarea>
-    <div class="grid2"><div><label class="fl">Action for student</label><input class="in" data-draft="lgAction" value="${esc(D.lgAction||'')}"></div><div><label class="fl">Due</label><input type="date" class="in" data-draft="lgDue" value="${esc(D.lgDue||'')}"></div></div>
+    <div class="grid2"><div><label class="fl">Action</label><input class="in" data-draft="lgAction" value="${esc(D.lgAction||'')}"></div><div><label class="fl">Due</label><input type="date" class="in" data-draft="lgDue" value="${esc(D.lgDue||'')}"></div></div>
+    <div class="grid2"><div><label class="fl">Action is for</label><select class="in" data-draft="lgOwner">${[['student',esc(first(u.name))],['mentor','Me']].map(([v,l])=>`<option value="${v}" ${(D.lgOwner||'student')===v?'selected':''}>${l}</option>`).join('')}</select></div><div><label class="fl">Call status</label><select class="in" data-draft="lgHeld">${Object.entries(HELD).map(([v,[,l]])=>`<option value="${v}" ${(D.lgHeld||'held')===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
     <div class="row-btns"><button class="btn" data-a="addLog">${icon('plus','sm')} Add entry</button></div></div>
-  ${list.length?list.map(x=>`<div class="card log"><div class="log-h"><b>${esc(x.topic||'Meeting')}</b><span class="sub">${x.date?fmt(dt(x.date),true):''}</span><button class="icon-btn" data-a="delLog" data-id="${x.id}" aria-label="Delete">${icon('x','sm')}</button></div>${x.notes?`<p>${linkify(x.notes)}</p>`:''}${x.action?`<div class="log-a">${icon('target','sm')} ${esc(x.action)}${x.due?` · due ${fmt(dt(x.due))}`:''}</div>`:''}</div>`).join(''):'<div class="empty">No meetings logged yet.</div>'}`;
+  ${list.length?list.map(x=>`<div class="card log"><div class="log-h"><b>${esc(x.topic||'Meeting')}</b>${heldChip(x.held)}<span class="sub">${x.date?fmt(dt(x.date),true):''}</span><button class="icon-btn" data-a="delLog" data-id="${x.id}" aria-label="Delete">${icon('x','sm')}</button></div>${x.notes?`<p>${linkify(x.notes)}</p>`:''}${x.action?`<div class="log-a">${icon('target','sm')} ${x.owner==='mentor'?'Me: ':''}${esc(x.action)}${x.due?` · due ${fmt(dt(x.due))}`:''}</div>`:''}</div>`).join(''):'<div class="empty">No meetings logged yet.</div>'}`;
 }
 function mSettings(u){
   const N=cur(u).modules.length,D=V.draft;
@@ -932,6 +1014,7 @@ function mSettings(u){
     <p class="hint">Answers are stored by task number, so switching track after work has started mixes them up. Set it at approval.</p>
     <label class="fl">Start date</label><input type="date" class="in" data-draft="setStart" value="${esc(D.setStart??u.startDate)}">
     <p class="hint">Module 1 is due a month after this date, each next module a month later.</p>
+    ${u.track==='jamb'?`<label class="fl">JAMB exam date</label><input type="date" class="in" data-draft="setExam" value="${esc(D.setExam??u.examDate??'')}"><p class="hint">Your best estimate until JAMB publishes the timetable. Drives the countdown.</p>`:''}
     <label class="fl">Modules open</label><select class="in" data-draft="setUnlock">${Array.from({length:N},(_,i)=>`<option value="${i+1}" ${+(D.setUnlock??u.unlockedModule)===i+1?'selected':''}>Up to Module ${i+1}</option>`).join('')}</select>
     <p class="hint">Modules open by themselves when the previous one is fully approved. Use this only to override.</p>
     <div class="row-btns"><button class="btn" data-a="saveSettings">Save changes</button></div></div>
@@ -1029,7 +1112,7 @@ function body(){
   if(V.role==='mentor'){if(V.stu)return mStudent();return({home:mHome,review:mReview,messages:mMessages,settings:settingsView}[V.tab]||mHome)();}
   const u=Store.user(V.uid);
   if(V.tab==='modules'&&V.mod)return sModule(u,V.mod);
-  return({home:sHome,modules:sModules,messages:sMessages,profile:sProfile,settings:settingsView}[V.tab]||sHome)(u);
+  return({home:sHome,prep:sPrep,modules:sModules,messages:sMessages,profile:sProfile,settings:settingsView}[V.tab]||sHome)(u);
 }
 function render(){
   const app=$('#app');
@@ -1090,8 +1173,8 @@ const ACT={
   confirmApprove(){const {uid}=V.sheet,u=Store.user(uid);Store.approveStudent(uid,V.draft.track||guessTrack(u),V.draft.start||iso(new Date()));V.sheet=null;V.draft={};toast(`${first(u.name)} approved`);},
   decline(){if(!confirm('Decline this sign-up? They can sign up again later.'))return 'skip';Store.decline(V.sheet.uid);V.sheet=null;toast('Declined');},
   removeStu(d){const u=Store.user(d.uid);if(!confirm(`Remove ${u.name}? They lose access until you approve them again.`))return 'skip';Store.remove(d.uid);V.stu=null;toast('Removed');},
-  saveSettings(){const u=Store.user(V.stu),D=V.draft;Store.updateStudent(u.uid,{track:D.setTrack??u.track,startDate:D.setStart||u.startDate,unlockedModule:+(D.setUnlock??u.unlockedModule)});V.draft={};toast('Saved');},
-  addLog(){const D=V.draft;if(!((D.lgTopic||'')+(D.lgNotes||'')).trim()){toast('Add a topic or notes');return 'skip';}Store.addLog(V.stu,{date:D.lgDate||iso(new Date()),topic:D.lgTopic||'',notes:D.lgNotes||'',action:D.lgAction||'',due:D.lgDue||''});V.draft={};toast('Logged');},
+  saveSettings(){const u=Store.user(V.stu),D=V.draft;Store.updateStudent(u.uid,{track:D.setTrack??u.track,startDate:D.setStart||u.startDate,unlockedModule:+(D.setUnlock??u.unlockedModule),...(D.setExam?{examDate:D.setExam}:{})});V.draft={};toast('Saved');},
+  addLog(){const D=V.draft;if(!((D.lgTopic||'')+(D.lgNotes||'')).trim()){toast('Add a topic or notes');return 'skip';}Store.addLog(V.stu,{date:D.lgDate||iso(new Date()),topic:D.lgTopic||'',notes:D.lgNotes||'',action:D.lgAction||'',due:D.lgDue||'',owner:D.lgOwner||'student',held:D.lgHeld||'held'});V.draft={};toast('Logged');},
   delLog(d){if(!confirm('Delete this entry?'))return 'skip';Store.delLog(V.stu,d.id);},
   saveProfile(){const p={};Object.entries(V.draft).forEach(([k,v])=>{if(k.startsWith('pq:'))p[k.slice(3)]=v.trim();});Store.saveProfile(V.uid,p);V.draft={};toast('Profile saved');},
   send(d){const b=(V.draft.msg||'').trim();if(!b)return 'skip';Store.send(d.uid,V.role==='mentor'?'MENTOR':V.uid,b);V.draft.msg='';V.scrollBottom=true;},
@@ -1147,10 +1230,142 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.key)return;const def=d.dataset.def==='1';if(d.open===def)V.toggled.delete(d.dataset.key);else V.toggled.add(d.dataset.key);},true);
 
 // ── DEMO SWITCHER (only with ?demo) ────────────────────────────────────
+// ── JAMB PREP (track 'jamb') ───────────────────────────────────────────
+// Firestore: prep/{uid}/logs/{yyyy-mm-dd}, prep/{uid}/mocks/{id},
+//            prep/{uid}/ledger/{id}, prep/{uid}/meta/commitments
+const SUBJ=[['eng','English'],['bio','Biology'],['chem','Chemistry'],['phy','Physics']];
+const SUBJ_N=Object.fromEntries(SUBJ);
+const JAMB_TARGET=280;
+const LED_CAT=['Phone & data','CBT app','Books & materials','JAMB / exam fees','Transport','Allowance','Other'];
+const HELD={held:['st-approved','Held'],student:['st-revision','Missed by student'],mentor:['st-revision','Missed by mentor'],moved:['st-in_progress','Rescheduled']};
+const COMMIT_TERMS={
+  student:['Study at least 2 hours a day, and longer at weekends','Log every study day in the Prep tab','Do at least one timed mock a week and record the score','Join the weekly call, or say before it if you cannot','Say early when you are stuck'],
+  mentor:['Hold the weekly call at the agreed time','Pay for agreed items within 7 days and record each one here','Review submitted tasks within 48 hours','Reply to messages within 24 hours','Explain decisions and listen to your view']
+};
+const heldChip=h=>h&&HELD[h]?`<span class="chip ${HELD[h][0]}">${HELD[h][1]}</span>`:'';
+const pl=(uid,k)=>Store.prep(uid)[k]||[];
+const mockTotal=m=>SUBJ.reduce((a,[k])=>a+(+m[k]||0),0);
+const money=(n,c)=>(c==='EUR'?'€':'₦')+(+n||0).toLocaleString('en-GB');
+const daysTo=s=>s?Math.ceil((dt(s)-dt(iso(new Date())))/86400000):null;
+function weekStart(){const x=new Date();x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x);}
+function streak(uid){const set=new Set(pl(uid,'logs').map(x=>x.id)),d=new Date();if(!set.has(iso(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(iso(d))){n++;d.setDate(d.getDate()-1);}return n;}
+function weekStats(uid){
+  const ws=weekStart(),logs=pl(uid,'logs').filter(x=>x.id>=ws),calls=Store.log(uid).filter(x=>(x.date||'')>=ws),led=pl(uid,'ledger');
+  return{days:logs.length,mins:logs.reduce((a,x)=>a+(+x.minutes||0),0),mocks:pl(uid,'mocks').filter(x=>(x.date||'')>=ws).length,
+    held:calls.filter(x=>(x.held||'held')==='held').length,missedM:calls.filter(x=>x.held==='mentor').length,missedS:calls.filter(x=>x.held==='student').length,
+    toConfirm:led.filter(x=>x.status!=='received').length,sent:led.filter(x=>(x.date||'')>=ws).length,
+    late:Object.values(Store.tasks(uid)).filter(e=>e.status==='submitted'&&e.submittedAt&&Date.now()-e.submittedAt>172800000).length};
+}
+function spark(vals){
+  if(vals.length<2)return '';
+  const w=280,h=60,y=v=>(h-Math.min(v,400)/400*h).toFixed(1),pts=vals.map((v,i)=>`${(i/(vals.length-1)*w).toFixed(1)},${y(v)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:70px;margin-top:10px;overflow:visible" aria-hidden="true"><line x1="0" x2="${w}" y1="${y(JAMB_TARGET)}" y2="${y(JAMB_TARGET)}" stroke="var(--gold)" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="var(--navy)" stroke-width="2"/></svg>`;
+}
+function prepHomeCard(u){
+  const m=pl(u.uid,'mocks').slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')),last=m[m.length-1],dl=daysTo(u.examDate),today=pl(u.uid,'logs').some(x=>x.id===iso(new Date()));
+  return `<button class="card nudge mt" data-a="go" data-tab="prep">${icon('target','lg')}<div class="grow"><b>${dl!=null?`${dl} days to JAMB`:'JAMB prep'}</b><div class="sub">${last?`Last mock ${mockTotal(last)}/400, target ${JAMB_TARGET}`:'No mock recorded yet'} · ${streak(u.uid)}-day streak${today?'':' · log today'}</div></div>${icon('chev','sm')}</button>`;
+}
+function scorecard(u){
+  const w=weekStats(u.uid),M=V.role==='mentor',s=n=>n===1?'':'s';
+  const row=(ok,t)=>`<li style="display:flex;gap:6px;align-items:center;padding:3px 0;color:${ok?'var(--green)':'var(--red)'}">${icon(ok?'check':'alert','sm')}<span style="color:var(--ink)">${t}</span></li>`;
+  const ul=r=>`<ul style="list-style:none;margin-top:6px;font-size:.82rem">${r}</ul>`;
+  return `<div class="grid2 mt" style="gap:9px">
+  <div class="card"><div class="ey">${M?esc(first(u.name)):'You'} this week</div>${ul(row(w.days>=6,`${w.days}/7 days logged`)+row(w.mins>=720,`${(w.mins/60).toFixed(1)} of 14 h`)+row(w.mocks>=1,`${w.mocks} mock${s(w.mocks)}`)+row(!w.missedS,`${w.missedS} call${s(w.missedS)} missed`)+row(!w.toConfirm,`${w.toConfirm} payment${s(w.toConfirm)} to confirm`))}</div>
+  <div class="card"><div class="ey">${M?'You':'Mentor'} this week</div>${ul(row(w.held>=1,`${w.held} call${s(w.held)} held`)+row(!w.missedM,`${w.missedM} call${s(w.missedM)} missed`)+row(!w.late,`${w.late} review${s(w.late)} over 48 h`)+row(true,`${w.sent} payment${s(w.sent)} recorded`))}</div></div>`;
+}
+function agenda(u){
+  const since=iso(new Date(Date.now()-7*86400000)),L=pl(u.uid,'logs').filter(x=>x.id>=since&&(x.stuck||(+x.conf&&+x.conf<=2))).sort((a,b)=>b.id.localeCompare(a.id));
+  if(!L.length)return '';
+  return `<div class="sec-t">${icon('calendar','sm')} Agenda for the next call</div><div class="card"><ul class="tips" style="margin:0">${L.map(x=>`<li><b>${fmt(dt(x.id))}</b> · ${esc((x.subjects||[]).map(k=>SUBJ_N[k]||k).join(', '))}${+x.conf<=2?` · confidence ${x.conf}/5`:''}${x.stuck?`<br>${esc(x.stuck)}`:''}</li>`).join('')}</ul></div>`;
+}
+function prepSeg(){
+  const t=[['log','Daily log'],['mocks','Mocks'],['calls','Calls'],['ledger','Support'],['deal','Agreement']];
+  return `<div class="seg mt">${t.map(([id,l])=>`<button class="${(V.prepTab||'log')===id?'on':''}" data-a="prepTab" data-t="${id}">${l}</button>`).join('')}</div>`;
+}
+const prepBody=(u,mentor)=>({log:pLog,mocks:pMocks,calls:pCalls,ledger:pLedger,deal:pDeal}[V.prepTab||'log'])(u,mentor);
+function sPrep(u){const dl=daysTo(u.examDate);return `<h2 class="pg-t">JAMB prep</h2><p class="pg-s">${dl!=null?dl+' days to the exam · ':''}Target ${JAMB_TARGET}/400</p>${scorecard(u)}${prepSeg()}<div class="tabbody">${prepBody(u,false)}</div>`;}
+function mPrep(u){return `${scorecard(u)}${agenda(u)}${prepSeg()}<div class="tabbody">${prepBody(u,true)}</div>`;}
+
+function pLog(u,mentor){
+  const D=V.draft,subs=D.plSubs||[],list=pl(u.uid,'logs').slice().sort((a,b)=>b.id.localeCompare(a.id)).slice(0,30);
+  const form=mentor?'':`<div class="card"><div class="grid2"><div><label class="fl" style="margin-top:0">Date</label><input type="date" class="in" data-draft="plDate" value="${esc(D.plDate||iso(new Date()))}"></div><div><label class="fl" style="margin-top:0">Minutes</label><input type="number" inputmode="numeric" class="in" data-draft="plMin" value="${esc(D.plMin||'')}" placeholder="120"></div></div>
+    <label class="fl">Subjects</label><div class="flags">${SUBJ.map(([k,l])=>`<button class="chip ${subs.includes(k)?'trk':'st-not_started'}" data-a="plSub" data-s="${k}">${l}</button>`).join('')}</div>
+    <label class="fl">Topics covered</label><input class="in" data-draft="plTopics" value="${esc(D.plTopics||'')}" placeholder="e.g. Ohm's law, 20 questions">
+    <label class="fl">How confident do you feel? (1 to 5)</label><select class="in" data-draft="plConf">${[1,2,3,4,5].map(n=>`<option ${+(D.plConf||3)===n?'selected':''}>${n}</option>`).join('')}</select>
+    <label class="fl">Stuck on anything?</label><textarea class="in" rows="2" data-draft="plStuck" placeholder="Leave empty if not">${esc(D.plStuck||'')}</textarea>
+    <div class="row-btns"><button class="btn gold" data-a="plSave">Save log</button></div></div>`;
+  return form+(list.length?list.map(x=>`<div class="card log"><div class="log-h"><b>${fmt(dt(x.id),true)}</b><span class="sub">${+x.minutes||0} min · ${x.conf||'-'}/5</span>${mentor?'':`<button class="icon-btn" data-a="plDel" data-id="${x.id}" aria-label="Delete">${icon('x','sm')}</button>`}</div><div class="flags">${(x.subjects||[]).map(k=>`<span class="chip st-not_started">${SUBJ_N[k]||k}</span>`).join('')}</div>${x.topics?`<p>${esc(x.topics)}</p>`:''}${x.stuck?`<div class="log-a">${icon('alert','sm')} ${esc(x.stuck)}</div>`:''}</div>`).join(''):'<div class="empty">No study days logged yet.</div>');
+}
+function pMocks(u,mentor){
+  const D=V.draft,list=pl(u.uid,'mocks').slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')),last=list[list.length-1];
+  const head=`<div class="card"><div class="ey">Mock trend</div><div class="nm" style="margin-top:4px">${last?`${mockTotal(last)}/400`:'No mocks yet'} <span class="sub">target ${JAMB_TARGET}</span></div>${spark(list.map(mockTotal))}${last?`<div class="flags">${SUBJ.map(([k,l])=>`<span class="chip ${+last[k]>=70?'st-approved':+last[k]>=55?'st-in_progress':'st-revision'}">${l} ${+last[k]||0}</span>`).join('')}</div>`:''}</div>`;
+  const form=mentor?'':`<div class="card"><div class="grid2"><div><label class="fl" style="margin-top:0">Date</label><input type="date" class="in" data-draft="pmDate" value="${esc(D.pmDate||iso(new Date()))}"></div><div><label class="fl" style="margin-top:0">Minutes taken</label><input type="number" inputmode="numeric" class="in" data-draft="pmMin" value="${esc(D.pmMin||'')}"></div>${SUBJ.map(([k,l])=>`<div><label class="fl">${l} (0 to 100)</label><input type="number" inputmode="numeric" min="0" max="100" class="in" data-draft="pm_${k}" value="${esc(D['pm_'+k]||'')}"></div>`).join('')}</div><div class="row-btns"><button class="btn gold" data-a="pmSave">Save mock</button></div></div>`;
+  return head+form+list.slice().reverse().map(x=>`<div class="card log"><div class="log-h"><b>${mockTotal(x)}/400</b><span class="sub">${x.date?fmt(dt(x.date),true):''}${x.minutes?` · ${x.minutes} min`:''}</span>${mentor?'':`<button class="icon-btn" data-a="pmDel" data-id="${x.id}" aria-label="Delete">${icon('x','sm')}</button>`}</div><p class="sub">${SUBJ.map(([k,l])=>`${l} ${+x[k]||0}`).join(' · ')}</p></div>`).join('');
+}
+function pCalls(u,mentor){
+  const list=Store.log(u.uid).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  return (mentor?'<p class="hint">Add and edit calls in the Log tab.</p>':'')+(list.length?list.map(x=>`<div class="card log"><div class="log-h"><b>${esc(x.topic||'Call')}</b>${heldChip(x.held)}<span class="sub">${x.date?fmt(dt(x.date),true):''}</span></div>${x.notes?`<p>${linkify(x.notes)}</p>`:''}${x.action?`<div class="log-a">${icon('target','sm')} ${x.owner==='mentor'?'Mentor':esc(first(u.name))}: ${esc(x.action)}${x.due?` · due ${fmt(dt(x.due))}`:''}</div>`:''}</div>`).join(''):'<div class="empty">No calls logged yet.</div>');
+}
+function pLedger(u,mentor){
+  const D=V.draft,list=pl(u.uid,'ledger').slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')),tot={};
+  list.forEach(x=>{const c=x.currency||'NGN';tot[c]=(tot[c]||0)+(+x.amount||0);});
+  const pend=list.filter(x=>x.status!=='received').length;
+  const head=`<div class="card"><div class="ey">Support so far</div><div class="nm" style="margin-top:4px">${Object.entries(tot).map(([c,n])=>money(n,c)).join(' + ')||'Nothing recorded yet'}</div><div class="sub">${list.length} item${list.length===1?'':'s'}${pend?` · ${pend} awaiting confirmation`:''}</div></div>`;
+  const form=!mentor?'':`<div class="card"><label class="fl" style="margin-top:0">Item</label><input class="in" data-draft="ldItem" value="${esc(D.ldItem||'')}" placeholder="e.g. CBT app activation">
+    <div class="grid2"><div><label class="fl">Category</label><select class="in" data-draft="ldCat">${LED_CAT.map(c=>`<option ${(D.ldCat||LED_CAT[0])===c?'selected':''}>${c}</option>`).join('')}</select></div><div><label class="fl">Date sent</label><input type="date" class="in" data-draft="ldDate" value="${esc(D.ldDate||iso(new Date()))}"></div>
+    <div><label class="fl">Amount</label><input type="number" inputmode="decimal" class="in" data-draft="ldAmt" value="${esc(D.ldAmt||'')}"></div><div><label class="fl">Currency</label><select class="in" data-draft="ldCur">${['NGN','EUR'].map(c=>`<option ${(D.ldCur||'NGN')===c?'selected':''}>${c}</option>`).join('')}</select></div></div>
+    <label class="fl">Reference (transfer ID, receipt number)</label><input class="in" data-draft="ldRef" value="${esc(D.ldRef||'')}">
+    <div class="row-btns"><button class="btn" data-a="ldAdd">${icon('plus','sm')} Record payment</button></div></div>`;
+  return head+form+list.map(x=>{
+    const rec=x.status==='received',btn=!mentor&&!rec?`<button class="btn sm green" data-a="ldConfirm" data-id="${x.id}">${icon('check','sm')} Confirm received</button>`:mentor&&!rec?`<button class="btn sm red" data-a="ldDel" data-id="${x.id}">Delete</button>`:'';
+    return `<div class="card log"><div class="log-h"><b>${esc(x.item)}</b><span class="chip ${rec?'st-approved':'st-submitted'}">${rec?'Received':'Sent'}</span></div><p class="sub">${esc(x.category||'')} · ${money(x.amount,x.currency)} · ${x.date?fmt(dt(x.date),true):''}${x.ref?' · ref '+esc(x.ref):''}</p>${rec&&x.confirmedAt?`<div class="meta">Confirmed ${fmt(new Date(x.confirmedAt),true)}</div>`:''}${btn?`<div class="row-btns" style="margin-top:8px">${btn}</div>`:''}</div>`;
+  }).join('');
+}
+function pDeal(u,mentor){
+  const c=pl(u.uid,'meta').find(x=>x.id==='commitments')||{};
+  const side=(t,list,at,mine)=>`<div class="card"><div class="ey">${t}</div><ul class="tips">${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${at?`<div class="note ok">${icon('check','sm')}<span>Accepted ${fmt(new Date(at),true)}</span></div>`:mine?`<div class="row-btns"><button class="btn gold" data-a="dealAccept">I accept</button></div>`:'<p class="hint">Not accepted yet.</p>'}</div>`;
+  return side(`${esc(first(u.name))} commits to`,COMMIT_TERMS.student,c.acceptedStudentAt,!mentor)+side('Mentor commits to',COMMIT_TERMS.mentor,c.acceptedMentorAt,mentor);
+}
+// Live listeners for one student's prep data (mentor and student both use this).
+const PREP_KINDS=['logs','mocks','ledger','meta'];
+function prepSubs(uid){return PREP_KINDS.map(k=>fb.onSnapshot(fb.collection(db,'prep',uid,k),s=>{Store.prep(uid)[k]=s.docs.map(d=>({id:d.id,...norm(d)}));emit();},e=>console.error('prep '+k,e)));}
+
+Object.assign(ACT,{
+  prepTab(d){V.prepTab=d.t;V.draft={};},
+  plSub(d){const s=V.draft.plSubs=V.draft.plSubs||[],i=s.indexOf(d.s);if(i>=0)s.splice(i,1);else s.push(d.s);},
+  plSave(){
+    const D=V.draft,min=+D.plMin||0;
+    if(!min||!(D.plSubs||[]).length){toast('Add minutes and at least one subject');return 'skip';}
+    Store.prepSet(V.uid,'logs',D.plDate||iso(new Date()),{subjects:D.plSubs,minutes:min,topics:(D.plTopics||'').trim(),conf:+(D.plConf||3),stuck:(D.plStuck||'').trim(),at:Date.now()});
+    V.draft={};toast('Logged');
+  },
+  plDel(d){if(!confirm('Delete this log?'))return 'skip';Store.prepDel(V.uid,'logs',d.id);},
+  pmSave(){
+    const D=V.draft,v={date:D.pmDate||iso(new Date()),minutes:+D.pmMin||0,at:Date.now()};let ok=true;
+    SUBJ.forEach(([k])=>{const r=D['pm_'+k],n=+r;if(r==null||r===''||isNaN(n)||n<0||n>100)ok=false;v[k]=n;});
+    if(!ok){toast('Enter all four scores, 0 to 100');return 'skip';}
+    Store.prepAdd(V.uid,'mocks',v);V.draft={};toast('Mock saved');
+  },
+  pmDel(d){if(!confirm('Delete this mock?'))return 'skip';Store.prepDel(V.uid,'mocks',d.id);},
+  ldAdd(){
+    const D=V.draft,amt=+D.ldAmt;
+    if(!(D.ldItem||'').trim()||!amt){toast('Add the item and amount');return 'skip';}
+    Store.prepAdd(V.stu,'ledger',{item:D.ldItem.trim(),category:D.ldCat||LED_CAT[0],amount:amt,currency:D.ldCur||'NGN',date:D.ldDate||iso(new Date()),ref:(D.ldRef||'').trim(),status:'sent',at:Date.now()});
+    V.draft={};toast('Recorded');
+  },
+  ldConfirm(d){Store.prepSet(V.uid,'ledger',d.id,{status:'received',confirmedAt:Date.now()});toast('Confirmed');},
+  ldDel(d){if(!confirm('Delete this entry?'))return 'skip';Store.prepDel(V.stu,'ledger',d.id);},
+  dealAccept(){
+    const M=V.role==='mentor',uid=M?V.stu:V.uid,c=pl(uid,'meta').find(x=>x.id==='commitments');
+    if(!M&&!c){toast('Your mentor accepts first');return 'skip';}
+    Store.prepSet(uid,'meta','commitments',M?{acceptedMentorAt:Date.now()}:{acceptedStudentAt:Date.now()});toast('Accepted');
+  }
+});
+
 function syncDemo(){const s=$('#demo');if(!s)return;s.value=V.screen==='login'||V.screen==='signup'?'login':V.screen==='pending'?'pending':V.uid==='MENTOR'?'mentor':V.uid;}
 function mountDemo(){
   const w=document.createElement('div');w.className='demo';
-  w.innerHTML='<span>DEMO</span><select id="demo"><option value="mentor">Mentor</option><option value="s1">Student: Amara (Nursing)</option><option value="s2">Student: Tunde (Graduate)</option><option value="login">Sign-in screen</option><option value="pending">Pending screen</option></select>';
+  w.innerHTML='<span>DEMO</span><select id="demo"><option value="mentor">Mentor</option><option value="s1">Student: Amara (Nursing)</option><option value="s2">Student: Tunde (Graduate)</option><option value="s3">Student: Bisi (JAMB)</option><option value="login">Sign-in screen</option><option value="pending">Pending screen</option></select>';
   document.body.appendChild(w);
   $('#demo').addEventListener('change',e=>{const v=e.target.value;if(v==='login'){V.screen='login';V.sheet=null;}else if(v==='pending'){V.screen='pending';V.uid='p1';V.sheet=null;}else setRole(v);render();});
 }
@@ -1165,7 +1380,7 @@ function mailApproved(name,email){mail({to_email:email,subject:'Your Path Abroad
 
 // ── LIVE: AUTH + LISTENERS ─────────────────────────────────────────────
 let subs=[],stuSubs={},studentDataOn=false,creatingDoc=false;
-function stopAll(){subs.forEach(f=>f());subs=[];Object.values(stuSubs).forEach(a=>a.forEach(f=>f()));stuSubs={};studentDataOn=false;creatingDoc=false;marking.clear();Object.assign(C,{users:{},progress:{},messages:[],log:{}});}
+function stopAll(){subs.forEach(f=>f());subs=[];Object.values(stuSubs).forEach(a=>a.forEach(f=>f()));stuSubs={};studentDataOn=false;creatingDoc=false;marking.clear();Object.assign(C,{users:{},progress:{},messages:[],log:{},prep:{}});}
 // Firestore Timestamps become plain milliseconds so the screens stay simple.
 function norm(d){const x=d.data({serverTimestamps:'estimate'})||{};for(const k in x){if(x[k]&&typeof x[k].toMillis==='function')x[k]=x[k].toMillis();}return x;}
 function normUser(d){
@@ -1195,7 +1410,8 @@ function syncStudentSubs(){
   const want=new Set(Store.students().map(u=>u.uid));
   want.forEach(uid=>{if(stuSubs[uid])return;stuSubs[uid]=[
     fb.onSnapshot(fb.collection(db,'progress',uid,'tasks'),s=>{const o={};s.forEach(d=>{o[d.id]=norm(d);});C.progress[uid]=o;emit();},e=>console.error('progress',e)),
-    fb.onSnapshot(fb.collection(db,'meetings',uid,'log'),s=>{C.log[uid]=s.docs.map(d=>({id:d.id,...norm(d)}));emit();},e=>console.error('log',e))
+    fb.onSnapshot(fb.collection(db,'meetings',uid,'log'),s=>{C.log[uid]=s.docs.map(d=>({id:d.id,...norm(d)}));emit();},e=>console.error('log',e)),
+    ...(C.users[uid].track==='jamb'?prepSubs(uid):[])
   ];});
   Object.keys(stuSubs).forEach(uid=>{if(!want.has(uid)){stuSubs[uid].forEach(f=>f());delete stuSubs[uid];}});
 }
@@ -1220,6 +1436,10 @@ function routeStudent(user){
     if(!studentDataOn){studentDataOn=true;
       subs.push(fb.onSnapshot(fb.collection(db,'progress',uid,'tasks'),s=>{const o={};s.forEach(d=>{o[d.id]=norm(d);});C.progress[uid]=o;emit();},e=>console.error('progress',e)));
       subs.push(fb.onSnapshot(fb.query(fb.collection(db,'messages'),fb.where('uid','==',uid)),s=>{C.messages=s.docs.map(normMsg).filter(Boolean);emit();},e=>console.error('messages',e)));
+      if(u.track==='jamb'){
+        prepSubs(uid).forEach(f=>subs.push(f));
+        subs.push(fb.onSnapshot(fb.collection(db,'meetings',uid,'log'),s=>{C.log[uid]=s.docs.map(d=>({id:d.id,...norm(d)}));emit();},e=>console.error('log',e)));
+      }
     }
     if(V.screen!=='app'){V.screen='app';V.tab='home';V.mod=null;}
   }else V.screen='pending';

@@ -60,7 +60,7 @@ service cloud.firestore {
     match /messages/{messageId} {
       allow read: if isMentor() || (signedIn() && resource.data.uid == request.auth.uid);
       allow create: if isMentor() || (isApproved()
-        && request.resource.data.keys().hasOnly(['uid','from','body','at','read'])
+        && request.resource.data.keys().hasOnly(['uid','from','body','at','read','task'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.from == request.auth.uid
         && request.resource.data.read == false);
@@ -73,7 +73,20 @@ service cloud.firestore {
 
     // ── Meeting log: mentor only ─────────────────────────────
     match /meetings/{userId}/log/{entryId} {
-      allow read, write: if isMentor();
+      allow read: if isMentor() || isOwner(userId);
+      allow write: if isMentor();
+    }
+
+    // ── JAMB prep: logs, mocks, ledger, meta/commitments ─────
+    match /prep/{userId}/{kind}/{docId} {
+      allow read: if isMentor() || isOwner(userId);
+      allow create: if isMentor() || (isOwner(userId) && isApproved() && kind in ['logs','mocks']);
+      allow update: if isMentor() || (isOwner(userId) && isApproved() && (
+        kind in ['logs','mocks']
+        || (kind == 'ledger' && changed().hasOnly(['status','confirmedAt']) && request.resource.data.status == 'received')
+        || (kind == 'meta' && docId == 'commitments' && changed().hasOnly(['acceptedStudentAt']))
+      ));
+      allow delete: if isMentor() || (isOwner(userId) && kind in ['logs','mocks']);
     }
 
     // ── Curricula (for editing content without redeploying) ──

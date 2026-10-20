@@ -2,14 +2,7 @@
 importScripts('https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js');
 
-firebase.initializeApp({
-  apiKey:            "AIzaSyBiU-23Ki5Cs369fdfGwzzNIYCrWCMIbko",
-  authDomain:        "road-to-abroad-mentorship.firebaseapp.com",
-  projectId:         "road-to-abroad-mentorship",
-  storageBucket:     "road-to-abroad-mentorship.firebasestorage.app",
-  messagingSenderId: "512665582745",
-  appId:             "1:512665582745:web:db508416cd0b7bdd26cc08"
-});
+// firebase config has been removed, to be added back
 
 const messaging = firebase.messaging();
 

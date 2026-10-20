@@ -1,0 +1,26 @@
+{
+  "appId": "com.pathabroad.mentorship",
+  "appName": "Path Abroad",
+  "webDir": "www",
+  "server": {
+    "url": "https://john-mentorship-hub.vercel.app",
+    "androidScheme": "https",
+    "cleartext": false,
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#0d1b2a",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "backgroundColor": "#0d1b2a",
+      "style": "DARK"
+    }
+  }
+}

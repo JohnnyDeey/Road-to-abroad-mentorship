@@ -1,0 +1,35 @@
+const CFG = {
+  apiKey:            "AIzaSyBiU-23Ki5Cs369fdfGwzzNIYCrWCMIbko",
+  authDomain:        "road-to-abroad-mentorship.firebaseapp.com",
+  projectId:         "road-to-abroad-mentorship",
+  storageBucket:     "road-to-abroad-mentorship.firebasestorage.app",
+  messagingSenderId: "512665582745",
+  appId:             "1:512665582745:web:db508416cd0b7bdd26cc08"
+};
+
+const CFG = {
+  apiKey:            "AIzaSyBiU-23Ki5Cs369fdfGwzzNIYCrWCMIbko",
+  authDomain:        "road-to-abroad-mentorship.firebaseapp.com",
+  projectId:         "road-to-abroad-mentorship",
+  storageBucket:     "road-to-abroad-mentorship.firebasestorage.app",
+  messagingSenderId: "512665582745",
+  appId:             "1:512665582745:web:db508416cd0b7bdd26cc08"
+};
+
+const_FIREBASE_CONFIG={
+  apiKey:            "AIzaSyBiU-23Ki5Cs369fdfGwzzNIYCrWCMIbko",
+  authDomain:        "road-to-abroad-mentorship.firebaseapp.com",
+  projectId:         "road-to-abroad-mentorship",
+  storageBucket:     "road-to-abroad-mentorship.firebasestorage.app",
+  messagingSenderId: "512665582745",
+  appId:             "1:512665582745:web:db508416cd0b7bdd26cc08"
+};
+
+const FIREBASE_CONFIG={
+  apiKey:"",
+  authDomain:"",
+  projectId:"",
+  storageBucket:"",
+  messagingSenderId:"",
+  appId:""
+};
