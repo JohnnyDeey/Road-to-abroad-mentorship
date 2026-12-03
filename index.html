@@ -1225,6 +1225,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.draft)V.draft[t.dataset.draft]=t.value;if(t.matches('.composer textarea')){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,140)+'px';}});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&V.sheet){V.sheet=null;V.draft={};render();return;}
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.matches('.composer textarea')){e.preventDefault();e.target.closest('.composer').querySelector('.send')?.click();return;}
   if(e.key==='Enter'&&(V.screen==='login'||V.screen==='signup')&&e.target.matches('.auth input')){e.preventDefault();$('.auth .btn.gold')?.click();}
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.key)return;const def=d.dataset.def==='1';if(d.open===def)V.toggled.delete(d.dataset.key);else V.toggled.add(d.dataset.key);},true);
